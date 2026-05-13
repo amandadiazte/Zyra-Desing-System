@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zyra Design System v1.0</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --zb:#0D0D0D; --zw:#FAFAF8; --zc:#F5F2EC;
+    --za:#C8FF00; --zv:#7B4FFF; --zco:#FF4D6D;
+    --zsk:#00D4FF; --zam:#FFB800; --zm:#00E5B0;
+    --zg1:#F7F7F5; --zg2:#EBEBEB; --zg3:#D0D0D0;
+    --zg4:#909090; --zg5:#4A4A4A;
+    --fd:'Syne',sans-serif; --fb:'DM Sans',sans-serif;
+  }
+  body{font-family:var(--fb);background:var(--zw);color:var(--zb);line-height:1.5}
+
+  /* COVER */
+  .cover{background:var(--zw);padding:72px 64px 64px;position:relative;overflow:hidden;border-bottom:2px solid var(--zb)}
+  .cover-bar{position:absolute;top:0;left:0;right:0;height:6px;background:linear-gradient(90deg,var(--za),var(--zv),var(--zco))}
+  .cover-tag{font-family:var(--fb);font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--zg4);margin-bottom:20px}
+  .cover-title{font-family:var(--fd);font-size:72px;font-weight:800;color:var(--zb);line-height:.92;letter-spacing:-.03em}
+  .cover-title span{color:var(--zv)}
+  .cover-sub{font-family:var(--fb);font-size:16px;color:var(--zg5);margin-top:20px;max-width:480px;line-height:1.7}
+  .cover-badge{position:absolute;top:60px;right:64px;width:100px;height:100px;background:var(--zb);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--fd);font-size:26px;font-weight:800;color:var(--za)}
+  .cover-meta{display:flex;gap:36px;margin-top:40px}
+  .cover-meta-item{font-family:var(--fb);font-size:13px;color:var(--zg4)}
+  .cover-meta-item strong{color:var(--zb);font-weight:600;display:block;font-size:14px}
+  .cover-deco{position:absolute;bottom:-32px;right:200px;width:140px;height:140px;border:2px solid var(--zg2);border-radius:50%}
+
+  /* SECTION */
+  .sec{padding:64px;border-top:1px solid var(--zg2)}
+  .sec-alt{background:var(--zc)}
+  .sec-dark{background:var(--zb);border-top:none}
+  .slabel{display:flex;align-items:center;gap:12px;margin-bottom:32px}
+  .snum{font-family:var(--fb);font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--zg4)}
+  .sec-dark .snum{color:var(--zg4)}
+  .sline{height:1px;flex:1;background:var(--zg2);max-width:48px}
+  .sec-dark .sline{background:#2a2a2a}
+  .stitle{font-family:var(--fd);font-size:30px;font-weight:800;letter-spacing:-.02em;color:var(--zb);margin-bottom:8px}
+  .sec-dark .stitle{color:var(--zw)}
+  .sdesc{font-family:var(--fb);font-size:14px;color:var(--zg4);margin-bottom:36px;max-width:520px;line-height:1.7}
+  .tlabel{font-family:var(--fb);font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--zg4);margin-bottom:12px;display:block}
+
+  /* COLORS */
+  .pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:32px}
+  .ccard{border-radius:16px;overflow:hidden;border:1px solid var(--zg2)}
+  .cswatch{height:88px}
+  .cinfo{padding:12px 14px;background:var(--zw)}
+  .cname{font-family:var(--fd);font-size:13px;font-weight:700;color:var(--zb);margin-bottom:2px}
+  .chex{font-family:var(--fb);font-size:11px;color:var(--zg4);font-weight:500;letter-spacing:.05em}
+  .crole{font-family:var(--fb);font-size:10px;color:var(--zg3);margin-top:2px}
+  .psec{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:20px}
+  .cpill{border-radius:12px;padding:16px 12px;display:flex;flex-direction:column;gap:4px}
+  .nrow{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;margin-top:16px}
+  .nchip{height:48px;border-radius:10px;display:flex;align-items:flex-end;padding:6px 10px}
+
+  /* TYPOGRAPHY */
+  .tshow{display:flex;flex-direction:column}
+  .trow{display:grid;grid-template-columns:150px 1fr;align-items:baseline;gap:24px;padding:22px 0;border-bottom:1px solid var(--zg2)}
+  .trow:last-child{border-bottom:none}
+  .tmeta{display:flex;flex-direction:column;gap:3px}
+  .tlabel2{font-family:var(--fb);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--zg4)}
+  .tspec{font-family:var(--fb);font-size:10px;color:var(--zg3);line-height:1.6}
+  .tdxl{font-family:var(--fd);font-size:56px;font-weight:800;letter-spacing:-.03em;line-height:1;color:var(--zb)}
+  .tdlg{font-family:var(--fd);font-size:42px;font-weight:800;letter-spacing:-.02em;line-height:1.05;color:var(--zb)}
+  .tdmd{font-family:var(--fd);font-size:28px;font-weight:700;letter-spacing:-.015em;color:var(--zb)}
+  .th{font-family:var(--fd);font-size:22px;font-weight:700;letter-spacing:-.01em;color:var(--zb)}
+  .tsh{font-family:var(--fb);font-size:17px;font-weight:500;color:var(--zg5)}
+  .tb{font-family:var(--fb);font-size:15px;font-weight:400;line-height:1.7;color:var(--zg5)}
+  .tcp{font-family:var(--fb);font-size:12px;font-weight:500;letter-spacing:.04em;color:var(--zg4)}
+  .tla{font-family:var(--fb);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--zg4)}
+
+  /* BUTTONS */
+  .bgrid{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-bottom:24px}
+  .btn{font-family:var(--fd);font-weight:700;font-size:15px;cursor:pointer;border:none;display:inline-flex;align-items:center;gap:8px;transition:transform .15s,box-shadow .15s;text-decoration:none}
+  .btn:hover{transform:translateY(-2px)}
+  .bp{background:var(--zb);color:var(--za);padding:14px 28px;border-radius:999px}
+  .bp:hover{box-shadow:0 8px 24px rgba(0,0,0,.2)}
+  .bv{background:var(--zv);color:#fff;padding:14px 28px;border-radius:999px}
+  .bv:hover{box-shadow:0 8px 24px rgba(123,79,255,.35)}
+  .bco{background:var(--zco);color:#fff;padding:14px 28px;border-radius:999px}
+  .bco:hover{box-shadow:0 8px 24px rgba(255,77,109,.35)}
+  .ba{background:var(--za);color:var(--zb);padding:14px 28px;border-radius:999px}
+  .ba:hover{box-shadow:0 8px 24px rgba(200,255,0,.45)}
+  .bo{background:transparent;color:var(--zb);padding:13px 27px;border-radius:999px;border:1.5px solid var(--zb)}
+  .bo:hover{background:var(--zb);color:var(--zw)}
+  .bg{background:var(--zg1);color:var(--zg5);padding:13px 24px;border-radius:12px;border:1px solid var(--zg2)}
+  .bg:hover{background:var(--zg2)}
+  .bi{width:48px;height:48px;border-radius:50%;padding:0;display:inline-flex;align-items:center;justify-content:center;background:var(--zg1);border:1px solid var(--zg2);font-size:16px;cursor:pointer;transition:transform .15s,background .15s}
+  .bi:hover{transform:translateY(-2px);background:var(--zg2)}
+
+  /* CARDS */
+  .cgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:24px}
+  .card{background:var(--zw);border-radius:20px;border:1px solid var(--zg2);overflow:hidden;transition:transform .2s,box-shadow .2s}
+  .card:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(0,0,0,.08)}
+  .cimg{height:130px;display:flex;align-items:center;justify-content:center;font-size:36px;position:relative}
+  .ctag{position:absolute;top:12px;left:12px;background:rgba(255,255,255,.92);padding:4px 10px;border-radius:999px;font-family:var(--fb);font-size:10px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--zb)}
+  .cbody{padding:18px 20px 22px}
+  .ctitle{font-family:var(--fd);font-size:16px;font-weight:700;color:var(--zb);margin-bottom:6px;letter-spacing:-.01em}
+  .ctext{font-family:var(--fb);font-size:13px;color:var(--zg4);line-height:1.6;margin-bottom:14px}
+  .cfoot{display:flex;align-items:center;justify-content:space-between}
+  .cprice{font-family:var(--fd);font-size:19px;font-weight:800;color:var(--zb)}
+  .cchip{font-family:var(--fb);font-size:11px;font-weight:600;padding:6px 14px;border-radius:999px}
+
+  /* INPUTS */
+  .igrid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:24px}
+  .igroup{display:flex;flex-direction:column;gap:6px}
+  .ilabel{font-family:var(--fb);font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--zg5)}
+  .ifield{font-family:var(--fb);font-size:14px;padding:12px 16px;border:1.5px solid var(--zg2);border-radius:12px;background:var(--zw);color:var(--zb);outline:none;transition:border-color .15s}
+  .ifield:focus{border-color:var(--zv)}
+  .ifield::placeholder{color:var(--zg3)}
+  .ierror{border-color:var(--zco)!important}
+  .isuccess{border-color:var(--zm)!important}
+  .ihint{font-family:var(--fb);font-size:11px;color:var(--zg4)}
+  .ihint-e{color:var(--zco)}
+  .ihint-s{color:var(--zm)}
+
+  /* BADGES */
+  .brow{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px}
+  .badge{font-family:var(--fb);font-size:11px;font-weight:700;padding:5px 13px;border-radius:999px;letter-spacing:.06em;text-transform:uppercase}
+  .badgea{background:var(--za);color:var(--zb)}
+  .badgev{background:rgba(123,79,255,.1);color:var(--zv);border:1px solid rgba(123,79,255,.2)}
+  .badgeco{background:rgba(255,77,109,.1);color:var(--zco);border:1px solid rgba(255,77,109,.2)}
+  .badgesk{background:rgba(0,212,255,.1);color:#0094b3;border:1px solid rgba(0,212,255,.25)}
+  .badgem{background:rgba(0,229,176,.1);color:#009c77;border:1px solid rgba(0,229,176,.25)}
+  .badgeam{background:rgba(255,184,0,.12);color:#9a6e00;border:1px solid rgba(255,184,0,.25)}
+  .badgeb{background:var(--zb);color:var(--zw)}
+  .badgeo{background:transparent;color:var(--zb);border:1.5px solid var(--zb)}
+  .chip{display:inline-flex;align-items:center;gap:6px;background:var(--zg1);border:1px solid var(--zg2);padding:7px 15px;border-radius:999px;font-family:var(--fb);font-size:13px;font-weight:500;color:var(--zb);cursor:pointer}
+  .chip-on{background:var(--zb);color:var(--za);border-color:var(--zb)}
+
+  /* TOASTS */
+  .tstack{display:flex;flex-direction:column;gap:10px;margin-bottom:20px}
+  .toast{display:flex;align-items:center;gap:12px;padding:14px 18px;border-radius:14px;border:1px solid transparent}
+  .ticon{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;font-weight:700}
+  .tcont{flex:1}
+  .ttitle{font-family:var(--fd);font-size:14px;font-weight:700;margin-bottom:2px}
+  .tmsg{font-family:var(--fb);font-size:12px;line-height:1.5}
+  .ts{background:rgba(0,229,176,.07);border-color:rgba(0,229,176,.22)}
+  .ts .ttitle{color:#009c77} .ts .tmsg{color:var(--zg4)} .ts .ticon{background:rgba(0,229,176,.14);color:#009c77}
+  .te{background:rgba(255,77,109,.07);border-color:rgba(255,77,109,.22)}
+  .te .ttitle{color:var(--zco)} .te .tmsg{color:var(--zg4)} .te .ticon{background:rgba(255,77,109,.12);color:var(--zco)}
+  .ti{background:rgba(123,79,255,.05);border-color:rgba(123,79,255,.18)}
+  .ti .ttitle{color:var(--zv)} .ti .tmsg{color:var(--zg4)} .ti .ticon{background:rgba(123,79,255,.1);color:var(--zv)}
+  .tw{background:rgba(255,184,0,.07);border-color:rgba(255,184,0,.25)}
+  .tw .ttitle{color:#9a6e00} .tw .tmsg{color:var(--zg4)} .tw .ticon{background:rgba(255,184,0,.12);color:#9a6e00}
+
+  /* PROGRESS */
+  .prow{display:flex;flex-direction:column;gap:14px}
+  .pitem{display:flex;flex-direction:column;gap:6px}
+  .phdr{display:flex;justify-content:space-between;align-items:center}
+  .pname{font-family:var(--fb);font-size:13px;font-weight:600;color:var(--zg5)}
+  .ppct{font-family:var(--fd);font-size:13px;font-weight:700;color:var(--zb)}
+  .ptrack{height:8px;background:var(--zg2);border-radius:999px;overflow:hidden}
+  .pfill{height:100%;border-radius:999px}
+
+  /* NAV */
+  .nav{background:var(--zw);border:1px solid var(--zg2);border-radius:16px;padding:0 28px;height:64px;display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+  .nlogo{font-family:var(--fd);font-size:20px;font-weight:800;color:var(--zb);letter-spacing:-.03em}
+  .nlogo span{color:var(--zv)}
+  .nlinks{display:flex;gap:28px;list-style:none}
+  .nlinks li{font-family:var(--fb);font-size:14px;font-weight:500;color:var(--zg5);cursor:pointer}
+  .nlinks li.on{color:var(--zb);font-weight:700}
+  .nact{display:flex;gap:10px;align-items:center}
+
+  /* SPACING */
+  .sprow{display:flex;align-items:flex-end;gap:16px;margin-bottom:16px}
+  .spb{display:flex;flex-direction:column;align-items:center;gap:6px}
+  .spbar{background:var(--zv);width:32px;border-radius:4px;opacity:.75}
+  .spval{font-family:var(--fb);font-size:10px;font-weight:600;color:var(--zg4)}
+
+  /* RADIUS */
+  .rrow{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+  .rblock{display:flex;flex-direction:column;align-items:center;gap:8px}
+  .rbox{width:56px;height:56px;background:var(--zv);opacity:.75}
+  .rlabel{font-family:var(--fb);font-size:10px;font-weight:600;color:var(--zg4);text-align:center}
+
+  /* SHADOWS */
+  .shrow{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:16px}
+  .shcard{background:var(--zw);border-radius:16px;padding:24px 16px;display:flex;flex-direction:column;align-items:center;gap:10px}
+  .shlabel{font-family:var(--fb);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--zg4)}
+  .shcode{font-family:var(--fb);font-size:10px;color:var(--zg3);text-align:center;line-height:1.6}
+
+  /* TOKEN TABLE */
+  .ttable{width:100%;border-collapse:collapse;font-family:var(--fb);font-size:13px}
+  .ttable th{text-align:left;font-weight:700;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--zg4);padding:10px 14px;border-bottom:1px solid var(--zg2);background:var(--zg1)}
+  .ttable td{padding:11px 14px;border-bottom:1px solid var(--zg2);vertical-align:top}
+  .ttable tr:last-child td{border-bottom:none}
+  .ttable tr:hover td{background:var(--zg1)}
+  .tn{font-weight:600;color:var(--zb);font-size:12px}
+  .tv{color:var(--zv);font-weight:500;font-size:12px}
+  .td2{color:var(--zg4);font-size:12px;line-height:1.5}
+  .cdot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:middle;border:1px solid rgba(0,0,0,.1)}
+
+  /* GRID SPEC */
+  .gspec{display:grid;grid-template-columns:repeat(12,1fr);gap:8px;margin-bottom:16px}
+  .gcol{height:40px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:var(--fb);font-size:10px;font-weight:600}
+
+  /* MOTION */
+  .mrow{display:flex;gap:14px;flex-wrap:wrap}
+  .mcard{background:var(--zw);border:1px solid var(--zg2);border-radius:14px;padding:16px 20px;min-width:160px}
+  .mname{font-family:var(--fd);font-size:14px;font-weight:700;color:var(--zb);margin-bottom:4px}
+  .mval{font-family:var(--fb);font-size:11px;color:var(--zv);font-weight:500;margin-bottom:3px}
+  .muse{font-family:var(--fb);font-size:11px;color:var(--zg4)}
+
+  /* FOOTER */
+  .footer{background:var(--zb);padding:32px 64px;display:flex;align-items:center;justify-content:space-between}
+  .footer p{font-family:var(--fd);font-size:16px;font-weight:800;color:var(--za);letter-spacing:-.01em}
+  .footer span{font-family:var(--fb);font-size:12px;color:var(--zg4)}
+
+  /* UTILS */
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:36px}
+  .mt8{margin-top:8px} .mt16{margin-top:16px} .mt24{margin-top:24px} .mb8{margin-bottom:8px} .mb16{margin-bottom:16px}
+
+  /* PRINT */
+  @media print{
+    .sec{break-inside:avoid}
+    body{background:white}
+  }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+  <div class="cover-bar"></div>
+  <div class="cover-badge">Zy</div>
+  <div class="cover-deco"></div>
+  <p class="cover-tag">Design System · v1.0 · Light Base</p>
+  <h1 class="cover-title">Zyra<br><span>Design</span><br>System</h1>
+  <p class="cover-sub">Sistema de diseño oficial de Zyra — agencia creativa de branding, web y diseño gráfico. Bold, energético y construido sobre base clara para escalar en todos los proyectos.</p>
+  <div class="cover-meta">
+    <div class="cover-meta-item"><strong>Syne</strong>Display Family</div>
+    <div class="cover-meta-item"><strong>DM Sans</strong>Body Family</div>
+    <div class="cover-meta-item"><strong>#FAFAF8</strong>Base Canvas</div>
+    <div class="cover-meta-item"><strong>8px</strong>Grid Base</div>
+    <div class="cover-meta-item"><strong>v1.0 · 2025</strong>Versión</div>
+  </div>
+</div>
+
+<!-- 01 COLOR -->
+<div class="sec">
+  <div class="slabel"><span class="snum">01 — Colores</span><div class="sline"></div></div>
+  <h2 class="stitle">Paleta de Color</h2>
+  <p class="sdesc">Base canvas Off White (#FAFAF8). El negro y los acentos saturados operan sobre esa superficie clara. El Acid Green es exclusivo para texto/íconos sobre negro — firma de la marca.</p>
+
+  <span class="tlabel">Canvas y base</span>
+  <div class="pgrid">
+    <div class="ccard"><div class="cswatch" style="background:#FAFAF8;border-bottom:1px solid #ebebeb"></div><div class="cinfo"><p class="cname">Off White</p><p class="chex">#FAFAF8</p><p class="crole">Canvas · Fondo principal siempre</p></div></div>
+    <div class="ccard"><div class="cswatch" style="background:#F5F2EC;border-bottom:1px solid #ebebeb"></div><div class="cinfo"><p class="cname">Warm Cream</p><p class="chex">#F5F2EC</p><p class="crole">Secciones alternativas</p></div></div>
+    <div class="ccard"><div class="cswatch" style="background:#0D0D0D"></div><div class="cinfo"><p class="cname">Zyra Black</p><p class="chex">#0D0D0D</p><p class="crole">Texto · Botones · Headers</p></div></div>
+    <div class="ccard"><div class="cswatch" style="background:#C8FF00"></div><div class="cinfo"><p class="cname">Acid Green</p><p class="chex">#C8FF00</p><p class="crole">Solo sobre negro — firma de marca</p></div></div>
+  </div>
+
+  <span class="tlabel">Acentos de marca</span>
+  <div class="psec">
+    <div class="cpill" style="background:#7B4FFF;color:#fff"><span class="cname" style="color:#fff;font-size:12px">Electric Violet</span><span class="chex" style="color:rgba(255,255,255,.65)">#7B4FFF</span><span style="font-size:10px;color:rgba(255,255,255,.5);font-family:var(--fb)">CTA · Links · Focus</span></div>
+    <div class="cpill" style="background:#FF4D6D;color:#fff"><span class="cname" style="color:#fff;font-size:12px">Coral Red</span><span class="chex" style="color:rgba(255,255,255,.65)">#FF4D6D</span><span style="font-size:10px;color:rgba(255,255,255,.5);font-family:var(--fb)">Alerta · Urgencia</span></div>
+    <div class="cpill" style="background:#00D4FF;color:#003f4d"><span class="cname" style="color:#003f4d;font-size:12px">Electric Sky</span><span class="chex" style="color:rgba(0,63,77,.6)">#00D4FF</span><span style="font-size:10px;color:rgba(0,63,77,.5);font-family:var(--fb)">Info · Tech</span></div>
+    <div class="cpill" style="background:#FFB800;color:#4a3600"><span class="cname" style="color:#4a3600;font-size:12px">Gold Amber</span><span class="chex" style="color:rgba(74,54,0,.6)">#FFB800</span><span style="font-size:10px;color:rgba(74,54,0,.5);font-family:var(--fb)">Warning · Premium</span></div>
+    <div class="cpill" style="background:#00E5B0;color:#00402d"><span class="cname" style="color:#00402d;font-size:12px">Mint</span><span class="chex" style="color:rgba(0,64,45,.6)">#00E5B0</span><span style="font-size:10px;color:rgba(0,64,45,.5);font-family:var(--fb)">Éxito · Positivo</span></div>
+  </div>
+
+  <span class="tlabel mt8">Escala de neutros</span>
+  <div class="nrow">
+    <div class="nchip" style="background:#F7F7F5;border:1px solid #ebebeb"><span style="color:#D0D0D0;font-family:var(--fb);font-size:10px;font-weight:600">N-100</span></div>
+    <div class="nchip" style="background:#EBEBEB"><span style="color:#909090;font-family:var(--fb);font-size:10px;font-weight:600">N-200</span></div>
+    <div class="nchip" style="background:#D0D0D0"><span style="color:#4A4A4A;font-family:var(--fb);font-size:10px;font-weight:600">N-300</span></div>
+    <div class="nchip" style="background:#909090"><span style="color:#fff;font-family:var(--fb);font-size:10px;font-weight:600">N-400</span></div>
+    <div class="nchip" style="background:#4A4A4A"><span style="color:#fff;font-family:var(--fb);font-size:10px;font-weight:600">N-500</span></div>
+    <div class="nchip" style="background:#1F1F1F"><span style="color:#fff;font-family:var(--fb);font-size:10px;font-weight:600">N-800</span></div>
+    <div class="nchip" style="background:#0D0D0D"><span style="color:#C8FF00;font-family:var(--fb);font-size:10px;font-weight:600">N-900</span></div>
+  </div>
+
+  <div style="margin-top:24px;padding:18px 20px;background:var(--zg1);border-radius:14px;border:1px solid var(--zg2)">
+    <p style="font-family:var(--fb);font-size:12px;font-weight:700;color:var(--zb);margin-bottom:5px">⚑ Regla de uso del color</p>
+    <p style="font-family:var(--fb);font-size:13px;color:var(--zg5);line-height:1.7">La base es siempre <strong>#FAFAF8</strong>. El negro (#0D0D0D) aparece en texto, headers y botones primarios. El Acid Green es <em>solo</em> para texto/íconos sobre negro — nunca como fondo en superficie blanca. Los acentos (violet, coral, sky, amber, mint) pueden usarse como fondos de componentes sobre la base clara.</p>
+  </div>
+</div>
+
+<!-- 02 TYPOGRAPHY -->
+<div class="sec sec-alt">
+  <div class="slabel"><span class="snum">02 — Tipografía</span><div class="sline"></div></div>
+  <h2 class="stitle">Sistema Tipográfico</h2>
+  <p class="sdesc">Syne 800 para impacto en display. DM Sans 400–600 para legibilidad en body y UI. Dos familias, una voz bold y moderna.</p>
+  <div class="tshow">
+    <div class="trow"><div class="tmeta"><span class="tlabel2">Display XL</span><span class="tspec">Syne 800 · 56px<br>-0.03em · LH 1.0</span></div><div class="tdxl">Bold moves only.</div></div>
+    <div class="trow"><div class="tmeta"><span class="tlabel2">Display LG</span><span class="tspec">Syne 800 · 42px<br>-0.02em · LH 1.05</span></div><div class="tdlg">Diseño que convierte.</div></div>
+    <div class="trow"><div class="tmeta"><span class="tlabel2">Display MD</span><span class="tspec">Syne 700 · 28px<br>-0.015em · LH 1.15</span></div><div class="tdmd">Creatividad sin límites</div></div>
+    <div class="trow"><div class="tmeta"><span class="tlabel2">Heading</span><span class="tspec">Syne 700 · 22px<br>-0.01em · LH 1.3</span></div><div class="th">Sección del proyecto</div></div>
+    <div class="trow"><div class="tmeta"><span class="tlabel2">Subheading</span><span class="tspec">DM Sans 500 · 17px<br>0em · LH 1.5</span></div><div class="tsh">Una propuesta que habla por sí sola</div></div>
+    <div class="trow"><div class="tmeta"><span class="tlabel2">Body</span><span class="tspec">DM Sans 400 · 15px<br>0em · LH 1.7</span></div><div class="tb">Creamos experiencias visuales que conectan marcas con personas de forma auténtica y memorable. Cada proyecto es único, cada solución a medida.</div></div>
+    <div class="trow"><div class="tmeta"><span class="tlabel2">Caption</span><span class="tspec">DM Sans 500 · 12px<br>0.04em · LH 1.5</span></div><div class="tcp">Metadato · Fecha · Categoría · Descripción breve</div></div>
+    <div class="trow"><div class="tmeta"><span class="tlabel2">Label</span><span class="tspec">DM Sans 700 · 11px<br>0.14em · UPPERCASE</span></div><div class="tla">Etiqueta de sección · Tag · Badge</div></div>
+  </div>
+</div>
+
+<!-- 03 BUTTONS -->
+<div class="sec">
+  <div class="slabel"><span class="snum">03 — Botones</span><div class="sline"></div></div>
+  <h2 class="stitle">Botones y CTAs</h2>
+  <p class="sdesc">Pill 999px en primary actions. Hover sube 2px con sombra coloreada. Negro + Acid Green es el CTA signature de Zyra.</p>
+
+  <span class="tlabel">Variantes principales</span>
+  <div class="bgrid">
+    <button class="btn bp">Empezar proyecto ↗</button>
+    <button class="btn bv">Ver portafolio</button>
+    <button class="btn bco">Contactar ahora</button>
+    <button class="btn ba">Solicitar cotización</button>
+    <button class="btn bo">Conocer más</button>
+    <button class="btn bg">Descargar brief</button>
+  </div>
+
+  <span class="tlabel mt16">Tamaños</span>
+  <div class="bgrid">
+    <button class="btn bp" style="font-size:17px;padding:18px 36px">Grande</button>
+    <button class="btn bp">Mediano</button>
+    <button class="btn bp" style="font-size:12px;padding:9px 20px">Pequeño</button>
+    <button class="bi">→</button>
+    <button class="bi" style="background:var(--zv);border-color:var(--zv);color:#fff">+</button>
+    <button class="bi" style="background:var(--za);border-color:var(--za);color:var(--zb)">★</button>
+  </div>
+
+  <span class="tlabel mt16">Estados</span>
+  <div style="display:flex;flex-direction:column;gap:12px;margin-top:10px;padding-top:16px;border-top:1px solid var(--zg2)">
+    <div style="display:flex;align-items:center;gap:20px"><span style="font-family:var(--fb);font-size:10px;color:var(--zg4);font-weight:600;text-transform:uppercase;letter-spacing:.1em;min-width:80px">Default</span><button class="btn bp" style="font-size:13px;padding:10px 22px">Enviar propuesta</button></div>
+    <div style="display:flex;align-items:center;gap:20px"><span style="font-family:var(--fb);font-size:10px;color:var(--zg4);font-weight:600;text-transform:uppercase;letter-spacing:.1em;min-width:80px">Hover</span><button class="btn bp" style="font-size:13px;padding:10px 22px;transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.2)">Enviar propuesta</button></div>
+    <div style="display:flex;align-items:center;gap:20px"><span style="font-family:var(--fb);font-size:10px;color:var(--zg4);font-weight:600;text-transform:uppercase;letter-spacing:.1em;min-width:80px">Loading</span><button class="btn bp" style="font-size:13px;padding:10px 22px;opacity:.65">⟳ Enviando...</button></div>
+    <div style="display:flex;align-items:center;gap:20px"><span style="font-family:var(--fb);font-size:10px;color:var(--zg4);font-weight:600;text-transform:uppercase;letter-spacing:.1em;min-width:80px">Disabled</span><button class="btn bp" style="font-size:13px;padding:10px 22px;opacity:.3;cursor:not-allowed" disabled>Enviar propuesta</button></div>
+  </div>
+</div>
+
+<!-- 04 CARDS -->
+<div class="sec sec-alt">
+  <div class="slabel"><span class="snum">04 — Cards</span><div class="sline"></div></div>
+  <h2 class="stitle">Cards y Contenedores</h2>
+  <p class="sdesc">Radius 20px estándar. Hover +4px con sombra suave. Tres modos: light (default), tinted y dark (uso puntual).</p>
+  <div class="cgrid">
+    <div class="card"><div class="cimg" style="background:#F0EBFF"><div>✦</div><span class="ctag">Branding</span></div><div class="cbody"><p class="ctitle">Identidad de Marca</p><p class="ctext">Logo, manual de marca y sistema visual completo para tu negocio.</p><div class="cfoot"><span class="cprice">desde $800</span><span class="cchip" style="background:#F0EBFF;color:var(--zv)">Ver más →</span></div></div></div>
+    <div class="card"><div class="cimg" style="background:#FFF0F3"><div>◈</div><span class="ctag">Web</span></div><div class="cbody"><p class="ctitle">Diseño Web</p><p class="ctext">Landing pages, portafolios y sitios corporativos con foco en conversión.</p><div class="cfoot"><span class="cprice">desde $1,200</span><span class="cchip" style="background:#FFF0F3;color:var(--zco)">Ver más →</span></div></div></div>
+    <div class="card" style="border:2px solid var(--zv)"><div class="cimg" style="background:#F0EBFF"><div>❋</div><span class="ctag" style="background:var(--zv);color:#fff">Popular</span></div><div class="cbody"><p class="ctitle">Pack Creativo</p><p class="ctext">Branding + Web + Redes sociales. Todo en un solo paquete.</p><div class="cfoot"><span class="cprice">desde $2,400</span><span class="cchip" style="background:var(--zv);color:#fff">Elegir →</span></div></div></div>
+  </div>
+
+  <span class="tlabel">Stat cards</span>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:12px">
+    <div style="background:var(--zw);border:1px solid var(--zg2);border-radius:18px;padding:20px"><p style="font-family:var(--fb);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--zg4);margin-bottom:8px">Proyectos</p><p style="font-family:var(--fd);font-size:32px;font-weight:800;color:var(--zb);letter-spacing:-.03em;line-height:1">248+</p><p style="font-family:var(--fb);font-size:12px;color:var(--zm);font-weight:600;margin-top:6px">↑ 12% este mes</p></div>
+    <div style="background:var(--zw);border:1px solid var(--zg2);border-radius:18px;padding:20px"><p style="font-family:var(--fb);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--zg4);margin-bottom:8px">Clientes</p><p style="font-family:var(--fd);font-size:32px;font-weight:800;color:var(--zb);letter-spacing:-.03em;line-height:1">93</p><p style="font-family:var(--fb);font-size:12px;color:var(--zv);font-weight:600;margin-top:6px">Activos ahora</p></div>
+    <div style="background:#F0EBFF;border:1px solid rgba(123,79,255,.2);border-radius:18px;padding:20px"><p style="font-family:var(--fb);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--zv);opacity:.7;margin-bottom:8px">Rating</p><p style="font-family:var(--fd);font-size:32px;font-weight:800;color:var(--zv);letter-spacing:-.03em;line-height:1">4.9★</p><p style="font-family:var(--fb);font-size:12px;color:var(--zv);font-weight:500;opacity:.7;margin-top:6px">Promedio global</p></div>
+    <div style="background:var(--zb);border-radius:18px;padding:20px"><p style="font-family:var(--fb);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--zg4);margin-bottom:8px">Satisfacción</p><p style="font-family:var(--fd);font-size:32px;font-weight:800;color:var(--za);letter-spacing:-.03em;line-height:1">98%</p><p style="font-family:var(--fb);font-size:12px;color:var(--zg4);font-weight:500;margin-top:6px">Clientes felices</p></div>
+  </div>
+</div>
+
+<!-- 05 BADGES -->
+<div class="sec">
+  <div class="slabel"><span class="snum">05 — Badges y Chips</span><div class="sline"></div></div>
+  <h2 class="stitle">Badges, Tags y Chips</h2>
+  <p class="sdesc">Pill radius siempre. Fondos tintados sobre base clara — nunca colores full saturados como fondo de badge sobre blanco.</p>
+  <span class="tlabel">Badges de estado</span>
+  <div class="brow">
+    <span class="badge badgea">Nuevo</span>
+    <span class="badge badgev">En progreso</span>
+    <span class="badge badgeco">Urgente</span>
+    <span class="badge badgesk">Info</span>
+    <span class="badge badgem">Completado</span>
+    <span class="badge badgeam">Revisión</span>
+    <span class="badge badgeb">Archivado</span>
+    <span class="badge badgeo">Borrador</span>
+  </div>
+  <span class="tlabel mt16">Chips de filtro</span>
+  <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:10px">
+    <div class="chip chip-on">Todos</div>
+    <div class="chip">Branding</div>
+    <div class="chip">Web Design</div>
+    <div class="chip">Motion</div>
+    <div class="chip">Packaging</div>
+    <div class="chip">Editorial</div>
+    <div class="chip">Social Media</div>
+  </div>
+</div>
+
+<!-- 06 INPUTS -->
+<div class="sec sec-alt">
+  <div class="slabel"><span class="snum">06 — Inputs</span><div class="sline"></div></div>
+  <h2 class="stitle">Campos y Formularios</h2>
+  <p class="sdesc">Base blanca, borde neutro, radius 12px. Focus ring en Violet. Estados explícitos para error, success y disabled.</p>
+  <div class="igrid">
+    <div class="igroup"><label class="ilabel">Nombre del proyecto</label><input class="ifield" type="text" placeholder="ej. Rebrand Acme Co."/></div>
+    <div class="igroup"><label class="ilabel">Correo electrónico</label><input class="ifield" type="email" placeholder="hola@tuempresa.com"/></div>
+    <div class="igroup"><label class="ilabel">Presupuesto</label><input class="ifield isuccess" type="text" value="$3,500 USD"/><span class="ihint ihint-s">✓ Rango aceptado</span></div>
+    <div class="igroup"><label class="ilabel">Fecha de entrega</label><input class="ifield ierror" type="text" value="ayer"/><span class="ihint ihint-e">⚠ Fecha no válida</span></div>
+  </div>
+</div>
+
+<!-- 07 FEEDBACK -->
+<div class="sec">
+  <div class="slabel"><span class="snum">07 — Feedback</span><div class="sline"></div></div>
+  <h2 class="stitle">Toasts y Alertas</h2>
+  <p class="sdesc">Fondos tintados sobre base blanca. Siempre ícono + título + mensaje. No bloquea la UI.</p>
+  <div class="tstack">
+    <div class="toast ts"><div class="ticon">✓</div><div class="tcont"><p class="ttitle">Proyecto enviado</p><p class="tmsg">La propuesta fue enviada al cliente. Confirmación en 24h.</p></div></div>
+    <div class="toast te"><div class="ticon">✕</div><div class="tcont"><p class="ttitle">Error al subir archivo</p><p class="tmsg">El archivo supera 50MB. Comprime e intenta nuevamente.</p></div></div>
+    <div class="toast ti"><div class="ticon">i</div><div class="tcont"><p class="ttitle">Nuevo brief recibido</p><p class="tmsg">El cliente "Acme Corp" envió un brief. Revísalo en tu bandeja.</p></div></div>
+    <div class="toast tw"><div class="ticon">!</div><div class="tcont"><p class="ttitle">Entrega próxima</p><p class="tmsg">El proyecto "Rebrand Zyra" vence en 3 días.</p></div></div>
+  </div>
+</div>
+
+<!-- 08 AVATARES & PROGRESO -->
+<div class="sec sec-alt">
+  <div class="slabel"><span class="snum">08 — Avatares y Progreso</span><div class="sline"></div></div>
+  <h2 class="stitle">Avatares, Stack y Barras</h2>
+  <div class="two-col">
+    <div>
+      <span class="tlabel">Tamaños de avatar</span>
+      <div style="display:flex;align-items:center;gap:16px;margin-top:12px">
+        <div style="width:64px;height:64px;border-radius:50%;background:var(--zv);display:flex;align-items:center;justify-content:center;font-family:var(--fd);font-weight:700;color:#fff;font-size:20px">ZR</div>
+        <div style="width:48px;height:48px;border-radius:50%;background:var(--zco);display:flex;align-items:center;justify-content:center;font-family:var(--fd);font-weight:700;color:#fff;font-size:16px">AM</div>
+        <div style="width:36px;height:36px;border-radius:50%;background:var(--zsk);display:flex;align-items:center;justify-content:center;font-family:var(--fd);font-weight:700;color:#003f4d;font-size:12px">KL</div>
+        <div style="width:28px;height:28px;border-radius:50%;background:var(--zam);display:flex;align-items:center;justify-content:center;font-family:var(--fd);font-weight:700;color:#4a3600;font-size:10px">JP</div>
+      </div>
+      <span class="tlabel mt16">Avatar stack</span>
+      <div style="display:flex;align-items:center;margin-top:12px">
+        <div style="width:40px;height:40px;border-radius:50%;background:var(--zv);display:flex;align-items:center;justify-content:center;font-family:var(--fd);font-weight:700;color:#fff;font-size:13px;border:2px solid var(--zw)">ZR</div>
+        <div style="width:40px;height:40px;border-radius:50%;background:var(--zco);display:flex;align-items:center;justify-content:center;font-family:var(--fd);font-weight:700;color:#fff;font-size:13px;border:2px solid var(--zw);margin-left:-12px">AM</div>
+        <div style="width:40px;height:40px;border-radius:50%;background:var(--zsk);display:flex;align-items:center;justify-content:center;font-family:var(--fd);font-weight:700;color:#003f4d;font-size:13px;border:2px solid var(--zw);margin-left:-12px">KL</div>
+        <div style="width:40px;height:40px;border-radius:50%;background:var(--zg2);display:flex;align-items:center;justify-content:center;font-family:var(--fb);font-weight:600;color:var(--zg5);font-size:11px;border:2px solid var(--zw);margin-left:-12px">+5</div>
+      </div>
+    </div>
+    <div>
+      <span class="tlabel">Progreso de proyectos</span>
+      <div class="prow" style="margin-top:12px">
+        <div class="pitem"><div class="phdr"><span class="pname">Branding Acme Co.</span><span class="ppct">88%</span></div><div class="ptrack"><div class="pfill" style="width:88%;background:var(--zv)"></div></div></div>
+        <div class="pitem"><div class="phdr"><span class="pname">Web Startup Nova</span><span class="ppct">52%</span></div><div class="ptrack"><div class="pfill" style="width:52%;background:var(--zsk)"></div></div></div>
+        <div class="pitem"><div class="phdr"><span class="pname">Pack Social Media</span><span class="ppct">100%</span></div><div class="ptrack"><div class="pfill" style="width:100%;background:var(--zm)"></div></div></div>
+        <div class="pitem"><div class="phdr"><span class="pname">Editorial Revista</span><span class="ppct">23%</span></div><div class="ptrack"><div class="pfill" style="width:23%;background:var(--zam)"></div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 09 NAV -->
+<div class="sec">
+  <div class="slabel"><span class="snum">09 — Navegación</span><div class="sline"></div></div>
+  <h2 class="stitle">Navbar</h2>
+  <p class="sdesc">Siempre base blanca. Logo en negro con acento violeta. CTA negro + acid green a la derecha. Variante dark solo para hero sections.</p>
+  <div class="nav">
+    <div class="nlogo">Zyra<span>.</span></div>
+    <ul class="nlinks"><li class="on">Inicio</li><li>Portafolio</li><li>Servicios</li><li>Proceso</li><li>Contacto</li></ul>
+    <div class="nact">
+      <button class="btn bg" style="font-size:13px;padding:9px 18px;border-radius:999px">ES / EN</button>
+      <button class="btn bp" style="font-size:13px;padding:9px 20px">Iniciar proyecto →</button>
+    </div>
+  </div>
+  <div class="nav" style="background:var(--zb);border-color:#1f1f1f">
+    <div class="nlogo" style="color:var(--zw)">Zyra<span>.</span></div>
+    <ul class="nlinks">
+      <li style="color:var(--za);font-family:var(--fb);font-size:14px;font-weight:700;cursor:pointer">Inicio</li>
+      <li style="color:var(--zg4);font-family:var(--fb);font-size:14px;font-weight:500;cursor:pointer">Portafolio</li>
+      <li style="color:var(--zg4);font-family:var(--fb);font-size:14px;font-weight:500;cursor:pointer">Servicios</li>
+      <li style="color:var(--zg4);font-family:var(--fb);font-size:14px;font-weight:500;cursor:pointer">Proceso</li>
+      <li style="color:var(--zg4);font-family:var(--fb);font-size:14px;font-weight:500;cursor:pointer">Contacto</li>
+    </ul>
+    <div class="nact"><button class="btn ba" style="font-size:13px;padding:9px 20px">Iniciar proyecto →</button></div>
+  </div>
+  <p style="font-family:var(--fb);font-size:12px;color:var(--zg4);margin-top:10px">↑ Variante dark solo para hero sections o páginas de portfolio</p>
+</div>
+
+<!-- 10 SPACING -->
+<div class="sec sec-alt">
+  <div class="slabel"><span class="snum">10 — Espaciado</span><div class="sline"></div></div>
+  <h2 class="stitle">Escala de Espaciado</h2>
+  <p class="sdesc">Base 8px. Todos los valores son múltiplos exactos. Consistencia en padding, gap y margin de toda la UI.</p>
+  <div class="sprow">
+    <div class="spb"><div class="spbar" style="height:4px"></div><span class="spval">4px</span></div>
+    <div class="spb"><div class="spbar" style="height:8px"></div><span class="spval">8px</span></div>
+    <div class="spb"><div class="spbar" style="height:12px"></div><span class="spval">12px</span></div>
+    <div class="spb"><div class="spbar" style="height:16px"></div><span class="spval">16px</span></div>
+    <div class="spb"><div class="spbar" style="height:24px"></div><span class="spval">24px</span></div>
+    <div class="spb"><div class="spbar" style="height:32px"></div><span class="spval">32px</span></div>
+    <div class="spb"><div class="spbar" style="height:40px"></div><span class="spval">40px</span></div>
+    <div class="spb"><div class="spbar" style="height:48px"></div><span class="spval">48px</span></div>
+    <div class="spb"><div class="spbar" style="height:64px"></div><span class="spval">64px</span></div>
+    <div class="spb"><div class="spbar" style="height:80px"></div><span class="spval">80px</span></div>
+    <div class="spb"><div class="spbar" style="height:96px"></div><span class="spval">96px</span></div>
+    <div class="spb"><div class="spbar" style="height:128px;opacity:.4"></div><span class="spval">128px</span></div>
+  </div>
+</div>
+
+<!-- 11 RADIUS -->
+<div class="sec">
+  <div class="slabel"><span class="snum">11 — Border Radius</span><div class="sline"></div></div>
+  <h2 class="stitle">Escala de Radios</h2>
+  <p class="sdesc">Nunca esquinas a 0. De 4px en detalles micro a 999px en pill buttons.</p>
+  <div class="rrow">
+    <div class="rblock"><div class="rbox" style="border-radius:4px"></div><span class="rlabel">4px<br>Micro</span></div>
+    <div class="rblock"><div class="rbox" style="border-radius:8px"></div><span class="rlabel">8px<br>Small</span></div>
+    <div class="rblock"><div class="rbox" style="border-radius:12px"></div><span class="rlabel">12px<br>Input</span></div>
+    <div class="rblock"><div class="rbox" style="border-radius:16px"></div><span class="rlabel">16px<br>Card SM</span></div>
+    <div class="rblock"><div class="rbox" style="border-radius:20px"></div><span class="rlabel">20px<br>Card MD</span></div>
+    <div class="rblock"><div class="rbox" style="border-radius:24px"></div><span class="rlabel">24px<br>Card LG</span></div>
+    <div class="rblock"><div class="rbox" style="border-radius:32px"></div><span class="rlabel">32px<br>Panel</span></div>
+    <div class="rblock"><div class="rbox" style="border-radius:999px;width:88px;height:44px"></div><span class="rlabel">999px<br>Pill</span></div>
+  </div>
+</div>
+
+<!-- 12 SHADOWS -->
+<div class="sec sec-alt">
+  <div class="slabel"><span class="snum">12 — Sombras</span><div class="sline"></div></div>
+  <h2 class="stitle">Elevación</h2>
+  <p class="sdesc">Cuatro niveles sobre base clara. Las sombras de color son exclusivas de botones accent en hover.</p>
+  <div class="shrow">
+    <div class="shcard" style="border:1px solid var(--zg2)"><span class="shlabel">Flat</span><div style="width:44px;height:44px;background:var(--zg1);border-radius:10px;border:1px solid var(--zg2)"></div><span class="shcode">none<br>Solo border</span></div>
+    <div class="shcard" style="box-shadow:0 2px 8px rgba(0,0,0,.06)"><span class="shlabel">SM</span><div style="width:44px;height:44px;background:var(--zw);border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,.06)"></div><span class="shcode">0 2px 8px<br>rgba(0,0,0,.06)</span></div>
+    <div class="shcard" style="box-shadow:0 8px 24px rgba(0,0,0,.09)"><span class="shlabel">MD</span><div style="width:44px;height:44px;background:var(--zw);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.09)"></div><span class="shcode">0 8px 24px<br>rgba(0,0,0,.09)</span></div>
+    <div class="shcard" style="box-shadow:0 16px 48px rgba(0,0,0,.14)"><span class="shlabel">LG</span><div style="width:44px;height:44px;background:var(--zw);border-radius:10px;box-shadow:0 16px 48px rgba(0,0,0,.14)"></div><span class="shcode">0 16px 48px<br>rgba(0,0,0,.14)</span></div>
+  </div>
+</div>
+
+<!-- 13 LAYOUT -->
+<div class="sec">
+  <div class="slabel"><span class="snum">13 — Layout y Grid</span><div class="sline"></div></div>
+  <h2 class="stitle">Sistema de Grid</h2>
+  <p class="sdesc">12 columnas, gutter 24px, max-width 1440px centrado. Base siempre blanca, secciones alternadas con Warm Cream.</p>
+  <span class="tlabel">12 columnas</span>
+  <div class="gspec" style="margin-top:12px">
+    <div class="gcol" style="background:rgba(123,79,255,.1);color:var(--zv)">1</div><div class="gcol" style="background:rgba(123,79,255,.1);color:var(--zv)">2</div><div class="gcol" style="background:rgba(123,79,255,.1);color:var(--zv)">3</div><div class="gcol" style="background:rgba(123,79,255,.1);color:var(--zv)">4</div><div class="gcol" style="background:rgba(123,79,255,.1);color:var(--zv)">5</div><div class="gcol" style="background:rgba(123,79,255,.1);color:var(--zv)">6</div><div class="gcol" style="background:rgba(123,79,255,.1);color:var(--zv)">7</div><div class="gcol" style="background:rgba(123,79,255,.1);color:var(--zv)">8</div><div class="gcol" style="background:rgba(123,79,255,.1);color:var(--zv)">9</div><div class="gcol" style="background:rgba(123,79,255,.1);color:var(--zv)">10</div><div class="gcol" style="background:rgba(123,79,255,.1);color:var(--zv)">11</div><div class="gcol" style="background:rgba(123,79,255,.1);color:var(--zv)">12</div>
+  </div>
+  <span class="tlabel mt16">Breakpoints</span>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:12px">
+    <div style="background:var(--zw);border:1px solid var(--zg2);border-radius:14px;padding:16px"><p style="font-family:var(--fd);font-size:16px;font-weight:800;color:var(--zb)">Mobile</p><p style="font-family:var(--fb);font-size:12px;color:var(--zv);font-weight:600">&lt; 768px</p><p style="font-family:var(--fb);font-size:11px;color:var(--zg4);margin-top:4px">1 col · 16px padding</p></div>
+    <div style="background:var(--zw);border:1px solid var(--zg2);border-radius:14px;padding:16px"><p style="font-family:var(--fd);font-size:16px;font-weight:800;color:var(--zb)">Tablet</p><p style="font-family:var(--fb);font-size:12px;color:var(--zv);font-weight:600">768–1024px</p><p style="font-family:var(--fb);font-size:11px;color:var(--zg4);margin-top:4px">2 col · 24px gutter</p></div>
+    <div style="background:var(--zw);border:1px solid var(--zg2);border-radius:14px;padding:16px"><p style="font-family:var(--fd);font-size:16px;font-weight:800;color:var(--zb)">Desktop</p><p style="font-family:var(--fb);font-size:12px;color:var(--zv);font-weight:600">1024–1440px</p><p style="font-family:var(--fb);font-size:11px;color:var(--zg4);margin-top:4px">12 col · 40px gutter</p></div>
+    <div style="background:var(--zb);border-radius:14px;padding:16px"><p style="font-family:var(--fd);font-size:16px;font-weight:800;color:var(--za)">Wide</p><p style="font-family:var(--fb);font-size:12px;color:var(--za);font-weight:600;opacity:.7">&gt; 1440px</p><p style="font-family:var(--fb);font-size:11px;color:var(--zg4);margin-top:4px">Max 1440px centrado</p></div>
+  </div>
+</div>
+
+<!-- 14 MOTION -->
+<div class="sec sec-alt">
+  <div class="slabel"><span class="snum">14 — Motion</span><div class="sline"></div></div>
+  <h2 class="stitle">Tokens de Movimiento</h2>
+  <p class="sdesc">Movimiento que comunica, no distrae. Hover siempre translateY(-2px). Spring solo para entradas hero.</p>
+  <div class="mrow">
+    <div class="mcard"><p class="mname">Fast</p><p class="mval">100ms · ease-out</p><p class="muse">Tooltips, hover micro</p></div>
+    <div class="mcard"><p class="mname">Base</p><p class="mval">150ms · ease-in-out</p><p class="muse">Botones, inputs</p></div>
+    <div class="mcard"><p class="mname">Slow</p><p class="mval">300ms · ease-in-out</p><p class="muse">Cards, modales</p></div>
+    <div class="mcard"><p class="mname">Spring</p><p class="mval">400ms · cubic-bezier<br>(0.34,1.56,0.64,1)</p><p class="muse">Entradas hero</p></div>
+    <div class="mcard"><p class="mname">Hover lift</p><p class="mval">translateY(-2px)</p><p class="muse">Regla universal</p></div>
+  </div>
+</div>
+
+<!-- 15 TOKENS -->
+<div class="sec">
+  <div class="slabel"><span class="snum">15 — Design Tokens</span><div class="sline"></div></div>
+  <h2 class="stitle">Tokens de Referencia CSS</h2>
+  <p class="sdesc">Variables CSS listas para implementar. Fuente de verdad del sistema — copiar y pegar en cualquier proyecto.</p>
+  <table class="ttable">
+    <thead><tr><th>Token</th><th>Valor</th><th>Uso</th></tr></thead>
+    <tbody>
+      <tr><td class="tn"><span class="cdot" style="background:#FAFAF8;border-color:#ddd"></span>--color-canvas</td><td class="tv">#FAFAF8</td><td class="td2">Fondo base — siempre el punto de partida</td></tr>
+      <tr><td class="tn"><span class="cdot" style="background:#F5F2EC;border-color:#ddd"></span>--color-cream</td><td class="tv">#F5F2EC</td><td class="td2">Secciones alternativas sobre canvas</td></tr>
+      <tr><td class="tn"><span class="cdot" style="background:#0D0D0D"></span>--color-black</td><td class="tv">#0D0D0D</td><td class="td2">Texto principal, botones, headers</td></tr>
+      <tr><td class="tn"><span class="cdot" style="background:#C8FF00;border-color:#aad400"></span>--color-acid</td><td class="tv">#C8FF00</td><td class="td2">Solo sobre negro — firma de la marca</td></tr>
+      <tr><td class="tn"><span class="cdot" style="background:#7B4FFF"></span>--color-violet</td><td class="tv">#7B4FFF</td><td class="td2">CTAs, links, focus ring, acento primario</td></tr>
+      <tr><td class="tn"><span class="cdot" style="background:#FF4D6D"></span>--color-coral</td><td class="tv">#FF4D6D</td><td class="td2">Alertas, urgencia, error</td></tr>
+      <tr><td class="tn"><span class="cdot" style="background:#00D4FF"></span>--color-sky</td><td class="tv">#00D4FF</td><td class="td2">Info, tecnología, acento frío</td></tr>
+      <tr><td class="tn"><span class="cdot" style="background:#FFB800;border-color:#daa000"></span>--color-amber</td><td class="tv">#FFB800</td><td class="td2">Warnings, estados premium</td></tr>
+      <tr><td class="tn"><span class="cdot" style="background:#00E5B0"></span>--color-mint</td><td class="tv">#00E5B0</td><td class="td2">Éxito, completado, positivo</td></tr>
+      <tr><td class="tn">--font-display</td><td class="tv">'Syne', sans-serif</td><td class="td2">Headlines, CTAs, logo, display type</td></tr>
+      <tr><td class="tn">--font-body</td><td class="tv">'DM Sans', sans-serif</td><td class="td2">Body text, labels, UI elements</td></tr>
+      <tr><td class="tn">--radius-micro</td><td class="tv">4px</td><td class="td2">Detalles pequeños</td></tr>
+      <tr><td class="tn">--radius-input</td><td class="tv">12px</td><td class="td2">Inputs, selects</td></tr>
+      <tr><td class="tn">--radius-card</td><td class="tv">20px</td><td class="td2">Cards estándar</td></tr>
+      <tr><td class="tn">--radius-pill</td><td class="tv">999px</td><td class="td2">Botones primarios, badges</td></tr>
+      <tr><td class="tn">--shadow-sm</td><td class="tv">0 2px 8px rgba(0,0,0,.06)</td><td class="td2">Elevación mínima, cards en reposo</td></tr>
+      <tr><td class="tn">--shadow-md</td><td class="tv">0 8px 24px rgba(0,0,0,.09)</td><td class="td2">Cards en hover</td></tr>
+      <tr><td class="tn">--shadow-lg</td><td class="tv">0 16px 48px rgba(0,0,0,.14)</td><td class="td2">Modales, dropdowns</td></tr>
+      <tr><td class="tn">--transition-base</td><td class="tv">150ms ease-in-out</td><td class="td2">Transición universal de UI</td></tr>
+      <tr><td class="tn">--grid-max</td><td class="tv">1440px</td><td class="td2">Max-width del contenedor</td></tr>
+      <tr><td class="tn">--grid-gutter</td><td class="tv">24px</td><td class="td2">Gutter entre columnas</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div><p>Zyra Design System · v1.0</p><span>Bold · Energético · Base Clara · Listo para Claude Design y desarrollo web</span></div>
+  <div style="display:flex;align-items:center;gap:12px">
+    <span style="font-family:var(--fb);font-size:12px;font-weight:600;color:var(--zg4)">Tipografías:</span>
+    <span style="font-family:'Syne',sans-serif;font-size:15px;font-weight:800;color:var(--za)">Syne</span>
+    <span style="font-family:var(--fb);font-size:13px;color:var(--zg4)">+</span>
+    <span style="font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;color:var(--zg4)">DM Sans</span>
+  </div>
+</div>
+
+</body>
+</html>
